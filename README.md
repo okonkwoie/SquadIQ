@@ -1,0 +1,2 @@
+# SquadIQ
+FPL Squad Optimizer
