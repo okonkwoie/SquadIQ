@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { fetchFPL, getCurrentEvent, calcCaptainScore, getNextFixture } from '../utils/fpl';
 import ManagerCard from './ManagerCard';
 import CaptainBox from './CaptainBox';
@@ -6,9 +6,13 @@ import SquadGrid from './SquadGrid';
 import FixtureView from './FixtureView';
 
 export default function TeamAnalyzer({ teamId }) {
-  const [state, setState] = useState('idle'); // idle | loading | success | error
+  const [state, setState] = useState('loading');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (teamId) analyze(teamId);
+  }, [teamId]);
 
   async function analyze(id) {
     setState('loading');
@@ -40,25 +44,13 @@ export default function TeamAnalyzer({ teamId }) {
         .filter(p => p.position_order <= 11)
         .sort((a, b) => b.captainScore - a.captainScore)[0];
 
-      setData({
-        team,
-        picks,
-        players,
-        bootstrap,
-        fixtures,
-        captainId: topCaptain?.id,
-      });
+      setData({ team, picks, players, bootstrap, fixtures, captainId: topCaptain?.id });
       setState('success');
     } catch (e) {
       setError('Could not load squad. Please check your Team ID and try again.');
       setState('error');
     }
   }
-
-  // expose analyze so App can call it
-  TeamAnalyzer.analyze = analyze;
-
-  if (state === 'idle') return null;
 
   if (state === 'loading') {
     return (
@@ -84,21 +76,9 @@ export default function TeamAnalyzer({ teamId }) {
   return (
     <div className="max-w-6xl mx-auto px-5 mt-12 relative z-10">
       <ManagerCard teamData={team} picksData={picks} />
-      <CaptainBox
-        players={players}
-        teams={bootstrap.teams}
-        fixtures={fixtures}
-      />
-      <SquadGrid
-        players={players}
-        teams={bootstrap.teams}
-        captainId={captainId}
-      />
-      <FixtureView
-        players={players}
-        teams={bootstrap.teams}
-        fixtures={fixtures}
-      />
+      <CaptainBox players={players} teams={bootstrap.teams} fixtures={fixtures} />
+      <SquadGrid players={players} teams={bootstrap.teams} captainId={captainId} />
+      <FixtureView players={players} teams={bootstrap.teams} fixtures={fixtures} />
     </div>
   );
 }

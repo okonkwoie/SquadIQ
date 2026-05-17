@@ -1,82 +1,118 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import Hero from './components/Hero';
 import TeamAnalyzer from './components/TeamAnalyzer';
 
 export default function App() {
-  const analyzerRef = useRef(null);
+  const [teamId, setTeamId] = useState(null);
 
-  function handleAnalyze(teamId) {
-    analyzerRef.current?.analyze(teamId);
+  function handleAnalyze(id) {
+    setTeamId(id);
     setTimeout(() => {
       document.getElementById('results')?.scrollIntoView({ behavior: 'smooth' });
     }, 100);
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0e0a] text-white relative overflow-x-hidden">
+    <div style={{ minHeight: '100vh', background: '#0a0e0a', color: '#e8f0e8', fontFamily: 'DM Sans, sans-serif', overflowX: 'hidden' }}>
 
-      {/* GRID BACKGROUND */}
-      <div className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(0,255,135,0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,255,135,0.03) 1px, transparent 1px)
-          `,
-          backgroundSize: '40px 40px'
-        }}
-      />
+      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, backgroundImage: 'linear-gradient(rgba(0,255,135,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,135,0.03) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
-      {/* HEADER */}
-      <header className="relative z-10 flex items-center justify-between px-8 py-6 border-b border-[#1f2e1f]">
-        <div className="font-display text-3xl tracking-widest text-green-400"
-          style={{ textShadow: '0 0 20px rgba(0,255,135,0.4)' }}>
-          Squad<span className="text-white">IQ</span>
+      <header style={{ position: 'relative', zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 48px', borderBottom: '1px solid #1f2e1f' }}>
+        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '28px', letterSpacing: '4px', color: '#00FF87' }}>
+          Squad<span style={{ color: '#e8f0e8' }}>IQ</span>
         </div>
-        <div className="bg-green-400/10 border border-green-400/30 text-green-400 text-xs font-bold px-3 py-1.5 rounded-full tracking-widest uppercase">
-          ⚡ Live Data
-        </div>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+          <a href="#features" style={{ color: '#7a9a7a', fontSize: '13px', textDecoration: 'none' }}>Features</a>
+          <a href="#pricing" style={{ color: '#7a9a7a', fontSize: '13px', textDecoration: 'none' }}>Pricing</a>
+          <button style={{ background: '#00FF87', color: '#0a0e0a', border: 'none', padding: '8px 20px', borderRadius: '8px', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>
+            Get Pro
+          </button>
+        </nav>
       </header>
 
-      {/* HERO + INPUT */}
       <Hero onAnalyze={handleAnalyze} />
 
-      {/* RESULTS */}
-      <div id="results">
-        <TeamAnalyzer ref={analyzerRef} />
+      <div style={{ position: 'relative', zIndex: 10, maxWidth: '480px', margin: '-10px auto 0', padding: '0 48px' }}>
+        <PitchGraphic />
       </div>
 
-      {/* FEATURES SECTION */}
-      <section className="relative z-10 max-w-5xl mx-auto px-5 py-20">
-        <div className="text-xs font-bold tracking-[4px] text-gray-600 uppercase text-center mb-10">
-          What SquadIQ Does For You
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {FEATURES.map(f => (
-            <div key={f.title} className="bg-[#141c14] border border-[#1f2e1f] rounded-xl p-6">
-              <div className="text-3xl mb-4">{f.icon}</div>
-              <div className="font-semibold text-sm mb-2">
-                {f.title}{' '}
-                <span className={`text-xs font-bold tracking-widest ${f.pro ? 'text-yellow-400' : 'text-green-400'}`}>
-                  {f.pro ? 'PRO' : 'FREE'}
-                </span>
-              </div>
-              <p className="text-gray-500 text-xs leading-relaxed">{f.desc}</p>
+      <div id="results">
+        {teamId && <TeamAnalyzer teamId={teamId} />}
+      </div>
+
+      {/* STATS BAR */}
+      <section style={{ position: 'relative', zIndex: 10, maxWidth: '1100px', margin: '0 auto', padding: '0 48px 60px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', borderRadius: '16px', overflow: 'hidden', border: '1px solid #1f2e1f' }}>
+          {[
+            { val: '13M+', label: 'FPL managers worldwide' },
+            { val: 'GW1', label: 'Free full trial — no card needed' },
+            { val: '£3.99', label: 'Per month for Pro access' },
+          ].map((s, i) => (
+            <div key={i} style={{ padding: '32px', background: 'rgba(255,255,255,0.01)', borderRight: i < 2 ? '1px solid #1f2e1f' : 'none', textAlign: 'center' }}>
+              <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '44px', color: '#00FF87', lineHeight: 1, marginBottom: '6px' }}>{s.val}</div>
+              <div style={{ fontSize: '12px', color: '#7a9a7a' }}>{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="relative z-10 text-center py-10 border-t border-[#1f2e1f] text-gray-700 text-xs">
-        SquadIQ — Built for FPL managers who want the edge. Data from the official FPL API.
+      {/* FEATURES */}
+      <section id="features" style={{ position: 'relative', zIndex: 10, maxWidth: '1100px', margin: '0 auto', padding: '0 48px 100px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+          <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#00FF87', letterSpacing: '4px', textTransform: 'uppercase', marginBottom: '16px' }}>
+            Built for serious managers
+          </div>
+          <h2 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '52px', letterSpacing: '2px', lineHeight: 1 }}>
+            Every tool you need to win
+          </h2>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: '16px' }}>
+          {FEATURES.map((f, i) => (
+            <div key={f.title} style={{ background: '#0d130d', border: '1px solid #1a271a', borderRadius: '16px', padding: '36px', position: 'relative', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '28px' }}>
+                <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '48px', lineHeight: 1, color: f.pro ? 'rgba(255,215,0,0.12)' : 'rgba(0,255,135,0.12)' }}>
+                  0{i + 1}
+                </div>
+                <div style={{ padding: '4px 12px', borderRadius: '20px', fontSize: '10px', fontWeight: 700, letterSpacing: '1.5px', background: f.pro ? 'rgba(255,215,0,0.08)' : 'rgba(0,255,135,0.08)', border: `1px solid ${f.pro ? 'rgba(255,215,0,0.2)' : 'rgba(0,255,135,0.2)'}`, color: f.pro ? '#FFD700' : '#00FF87' }}>
+                  {f.pro ? 'PRO' : 'FREE'}
+                </div>
+              </div>
+              <div style={{ fontWeight: 700, fontSize: '18px', marginBottom: '10px', color: '#fff' }}>{f.title}</div>
+              <div style={{ fontSize: '13px', color: '#7a9a7a', lineHeight: '1.7', flex: 1 }}>{f.desc}</div>
+              <div style={{ position: 'absolute', bottom: 0, left: '36px', right: '36px', height: '1px', background: f.pro ? 'linear-gradient(90deg, transparent, rgba(255,215,0,0.2), transparent)' : 'linear-gradient(90deg, transparent, rgba(0,255,135,0.2), transparent)' }} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '32px 20px', borderTop: '1px solid #1f2e1f', color: '#4a6a4a', fontSize: '12px' }}>
+        SquadIQ — Built for FPL managers who want the edge · Data from the official FPL API
       </footer>
     </div>
   );
 }
 
+function PitchGraphic() {
+  return (
+    <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', opacity: 0.1 }}>
+      <rect x="10" y="10" width="380" height="240" rx="4" fill="none" stroke="#00FF87" strokeWidth="1.5"/>
+      <line x1="200" y1="10" x2="200" y2="250" stroke="#00FF87" strokeWidth="1"/>
+      <circle cx="200" cy="130" r="35" fill="none" stroke="#00FF87" strokeWidth="1"/>
+      <circle cx="200" cy="130" r="2" fill="#00FF87"/>
+      <rect x="10" y="75" width="70" height="110" fill="none" stroke="#00FF87" strokeWidth="1"/>
+      <rect x="10" y="100" width="25" height="60" fill="none" stroke="#00FF87" strokeWidth="1"/>
+      <rect x="320" y="75" width="70" height="110" fill="none" stroke="#00FF87" strokeWidth="1"/>
+      <rect x="365" y="100" width="25" height="60" fill="none" stroke="#00FF87" strokeWidth="1"/>
+      <circle cx="70" cy="130" r="2" fill="#00FF87"/>
+      <circle cx="330" cy="130" r="2" fill="#00FF87"/>
+    </svg>
+  );
+}
+
 const FEATURES = [
-  { icon: '🎯', title: 'Captain Optimizer', desc: 'Ranks every player in your squad by form, fixtures, and home advantage.', pro: false },
-  { icon: '📅', title: 'Fixture View', desc: 'Color-coded fixture difficulty for the next 6 gameweeks. Know who to hold.', pro: false },
-  { icon: '🔄', title: 'Transfer Optimizer', desc: 'AI-recommended transfers within your budget. Know exactly who to bring in.', pro: true },
-  { icon: '🏆', title: 'Wildcard Planner', desc: 'Planning a wildcard? We build your optimal 15-man squad from scratch.', pro: true },
+  { title: 'Captain Optimizer', desc: 'Every gameweek we rank your squad by form, fixture difficulty, and home advantage — and surface your best captain pick with full reasoning.', pro: false },
+  { title: 'Fixture Difficulty View', desc: 'Six gameweeks of color-coded fixture data for every player in your squad. See who to hold and who to sell before anyone else does.', pro: false },
+  { title: 'Transfer Optimizer', desc: 'Tell us your budget and free transfers. We calculate the exact moves that maximize your points potential this gameweek.', pro: true },
+  { title: 'Wildcard Planner', desc: 'Using your wildcard? Input your budget and formation — we build the statistically optimal 15-man squad from every available player.', pro: true },
 ];

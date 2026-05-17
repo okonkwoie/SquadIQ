@@ -1,39 +1,4 @@
 export default function Hero({ onAnalyze }) {
-  return (
-    <section className="relative z-10 text-center px-5 pt-20 pb-14">
-      <div className="inline-block font-mono text-xs text-green-400 tracking-widest uppercase mb-5">
-        FPL Intelligence Engine
-      </div>
-
-      <h1 className="font-display text-7xl md:text-9xl leading-none tracking-wide mb-6">
-        Stop <span className="text-green-400">Guessing.</span>
-        <br />Start Winning.
-      </h1>
-
-      <p className="text-gray-400 text-lg max-w-xl mx-auto mb-12 font-light leading-relaxed">
-        Enter your FPL Team ID. Get your captain pick, squad analysis,
-        and fixture view — powered by live data. Free every gameweek.
-      </p>
-
-      <TeamInput onAnalyze={onAnalyze} />
-
-      <p className="mt-4 text-xs text-gray-600">
-        Find your ID at{' '}
-        
-          href="https://fantasy.premierleague.com"
-          target="_blank"
-          rel="noreferrer"
-          className="text-green-500 hover:underline"
-        >
-          fantasy.premierleague.com
-        </a>
-        {' '}then Your Team, check the URL
-      </p>
-    </section>
-  );
-}
-
-function TeamInput({ onAnalyze }) {
   function handleSubmit(e) {
     e.preventDefault();
     const id = e.target.teamId.value.trim();
@@ -41,22 +6,42 @@ function TeamInput({ onAnalyze }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-lg mx-auto">
-      <div className="flex gap-3 bg-[#141c14] border border-[#1f2e1f] rounded-xl px-5 py-2 focus-within:border-green-500/50 transition-all">
-        <input
-          name="teamId"
-          type="number"
-          placeholder="Enter your FPL Team ID..."
-          className="flex-1 bg-transparent outline-none text-white font-mono text-base placeholder:text-gray-600 placeholder:text-sm"
-          min="1"
-        />
-        <button
-          type="submit"
-          className="bg-green-400 text-black font-bold text-sm px-6 py-3 rounded-lg hover:bg-green-300 active:scale-95 transition-all whitespace-nowrap"
-        >
-          Analyze Squad
-        </button>
+    <section style={{ textAlign: 'center', padding: '80px 20px 60px', position: 'relative', zIndex: 10 }}>
+      <div style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#00FF87', letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '24px' }}>
+        FPL Intelligence Engine
       </div>
-    </form>
+
+      <h1 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(60px, 12vw, 120px)', lineHeight: '0.9', marginBottom: '32px', letterSpacing: '2px' }}>
+        Stop <span style={{ color: '#00FF87' }}>Guessing.</span>
+        <br />Start Winning.
+      </h1>
+
+      <p style={{ color: '#7a9a7a', fontSize: '17px', maxWidth: '520px', margin: '0 auto 48px', lineHeight: '1.6', fontWeight: 300 }}>
+        Enter your FPL Team ID. Get your captain pick, squad analysis,
+        and fixture view powered by live data. Free every gameweek.
+      </p>
+
+      <form onSubmit={handleSubmit} style={{ maxWidth: '560px', margin: '0 auto' }}>
+        <div style={{ display: 'flex', gap: '10px', background: '#141c14', border: '1px solid #1f2e1f', borderRadius: '12px', padding: '8px 8px 8px 20px' }}>
+          <input
+            name="teamId"
+            type="number"
+            placeholder="Enter your FPL Team ID..."
+            min="1"
+            style={{ flex: 1, background: 'none', border: 'none', outline: 'none', color: 'white', fontFamily: 'DM Mono, monospace', fontSize: '15px' }}
+          />
+          <button
+            type="submit"
+            style={{ background: '#00FF87', color: '#0a0e0a', border: 'none', padding: '12px 24px', borderRadius: '8px', fontWeight: 700, fontSize: '14px', cursor: 'pointer', whiteSpace: 'nowrap' }}
+          >
+            Analyze Squad →
+          </button>
+        </div>
+      </form>
+
+      <p style={{ marginTop: '12px', fontSize: '12px', color: '#4a6a4a' }}>
+        Find your Team ID in your FPL profile URL
+      </p>
+    </section>
   );
 }
